@@ -1,0 +1,45 @@
+{
+  "ruleId": "R-TMP-TYPOGRAPHY-001",
+  "version": "1.0.0",
+  "category": "typography",
+  "component": {
+    "name": "Text",
+    "scope": "Font Scale & Readability"
+  },
+  "title": "텍스트는 허용된 폰트 크기, 폰트 패밀리, 행간 기준을 따라야 한다",
+  "description": "화면 내 텍스트 레이어는 디자인 시스템의 type scale과 권장 폰트를 사용하고, 읽기 쉬운 line-height ratio를 유지해야 한다.",
+  "status": "candidate",
+  "audit_mode": "auto",
+  "measurability": "static",
+  "condition": [
+    {
+      "type": "text_font_size",
+      "target": "Text Layers",
+      "allowed": [11, 12, 13, 14, 16, 18, 20, 24, 28, 32, 40, 48, 56, 64],
+      "minBodyFontSize": 12
+    },
+    {
+      "type": "text_font_family",
+      "target": "Text Layers",
+      "recommended": ["Inter", "SF Pro", "Pretendard", "Noto Sans KR"]
+    },
+    {
+      "type": "text_line_height_ratio",
+      "target": "Text Layers",
+      "allowed": [1, 1.2, 1.3, 1.4, 1.5],
+      "tolerance": 0.05
+    }
+  ],
+  "logic": "AND",
+  "result": {
+    "pass": "텍스트 스타일이 type scale과 가독성 기준을 만족함",
+    "fail": "폰트 크기, 폰트 패밀리, 행간 기준을 벗어남"
+  },
+  "source": {
+    "doc": "TMP_GUI_Guideline",
+    "version": "1.0",
+    "page": 3,
+    "section": "1.3 Typography"
+  },
+  "related_rules": []
+}

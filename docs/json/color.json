@@ -1,0 +1,52 @@
+{
+  "ruleId": "R-TMP-COLOR-001",
+  "version": "1.0.0",
+  "category": "color",
+  "component": {
+    "name": "Visual Layer",
+    "scope": "Palette & Opacity"
+  },
+  "title": "색상은 지정 팔레트와 가까워야 하며 주요 배경은 과도한 투명도를 사용하지 않아야 한다",
+  "description": "화면 내 solid fill은 정의된 색상 팔레트와 유사해야 하며, 콘텐츠 시인성을 해칠 수 있는 낮은 opacity 사용은 지양해야 한다.",
+  "status": "candidate",
+  "audit_mode": "auto",
+  "measurability": "static",
+  "condition": [
+    {
+      "type": "fill_palette_distance",
+      "target": "Solid Fills",
+      "palette": ["#111827", "#374151", "#6B7280", "#F9FAFB", "#FFFFFF", "#2563EB", "#10B981", "#F59E0B", "#EF4444"],
+      "maxDistance": 44,
+      "allowImages": true
+    },
+    {
+      "type": "fill_min_opacity",
+      "target": "Solid Fills",
+      "minOpacity": 0.4
+    },
+    {
+      "type": "background_opacity",
+      "target": "Frame Background",
+      "expected": "Solid (No Transparency)",
+      "minOpacity": 1
+    },
+    {
+      "type": "effect_usage",
+      "target": "Frame",
+      "value": "Minimal or None",
+      "maxVisibleEffects": 1
+    }
+  ],
+  "logic": "AND",
+  "result": {
+    "pass": "색상 팔레트와 opacity 기준이 적절히 적용됨",
+    "fail": "색상 token 이탈, 낮은 opacity, 과도한 effect 사용으로 시인성 저하 가능"
+  },
+  "source": {
+    "doc": "TMP_GUI_Guideline",
+    "version": "1.0",
+    "page": 4,
+    "section": "1.4 Color / Background"
+  },
+  "related_rules": ["R-AIA-CHAT-AREA-048"]
+}

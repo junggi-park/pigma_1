@@ -1,0 +1,46 @@
+{
+  "ruleId": "R-TMP-A11Y-001",
+  "version": "1.0.0",
+  "category": "accessibility",
+  "component": {
+    "name": "Interactive & Text Layers",
+    "scope": "Touch Target & Contrast"
+  },
+  "title": "인터랙션 요소와 텍스트는 접근성 기준을 만족해야 한다",
+  "description": "버튼, 탭, 입력창 등 인터랙션 요소는 최소 터치 영역을 확보하고, 텍스트는 빈 값 없이 충분한 대비율을 유지해야 한다.",
+  "status": "candidate",
+  "audit_mode": "auto",
+  "measurability": "static",
+  "condition": [
+    {
+      "type": "text_not_empty",
+      "target": "Text Layers",
+      "expected": "Non-empty"
+    },
+    {
+      "type": "text_contrast",
+      "target": "Text Layers",
+      "minContrast": 4.5,
+      "largeTextContrast": 3,
+      "largeTextMinSize": 18
+    },
+    {
+      "type": "touch_target",
+      "target": "Interactive Layers",
+      "minSize": 44,
+      "nameKeywords": ["button", "btn", "tab", "link", "input", "field", "switch", "checkbox"]
+    }
+  ],
+  "logic": "AND",
+  "result": {
+    "pass": "텍스트와 인터랙션 요소가 접근성 기준을 만족함",
+    "fail": "빈 텍스트, 낮은 대비율, 작은 터치 영역으로 접근성 저하 가능"
+  },
+  "source": {
+    "doc": "TMP_GUI_Guideline",
+    "version": "1.0",
+    "page": 5,
+    "section": "1.5 Accessibility"
+  },
+  "related_rules": []
+}

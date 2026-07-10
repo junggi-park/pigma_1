@@ -1,0 +1,40 @@
+{
+  "ruleId": "R-AIA-CHAT-AREA-048",
+  "version": "1.0.0",
+  "category": "chat_ui",
+  "component": {
+    "name": "Chat Area",
+    "scope": "Background & Visibility"
+  },
+  "title": "Chat 영역은 투명도 없이 명확하게 구분되어야 한다",
+  "description": "Chat 화면 영역은 내용 시인성을 위해 투명도를 적용하지 않고, 배경과 명확히 구분되도록 구성해야 하며 과도한 이펙트 사용은 지양해야 한다.",
+  "status": "candidate",
+  "audit_mode": "auto",
+  "measurability": "static",
+  "condition": [
+    {
+      "type": "background_opacity",
+      "target": "Chat Area",
+      "expected": "Solid (No Transparency)"
+    },
+    {
+      "type": "effect_usage",
+      "target": "Chat Area",
+      "value": "Minimal or None"
+    }
+  ],
+  "logic": "AND",
+  "result": {
+    "pass": "투명도 없이 명확한 영역 구분과 적절한 시인성 확보",
+    "fail": "투명도 적용 또는 과도한 이펙트로 가독성 저하"
+  },
+  "source": {
+    "doc": "GUI_Guideline",
+    "version": "1.0",
+    "page": 55,
+    "section": "3.2 Chat 화면 표기 - Chat Area / Full Screen Background"
+  },
+  "related_rules": [
+    "R-AIA-CHAT-AREA-049 (Full Screen Gradient 톤 일관성)"
+  ]
+}

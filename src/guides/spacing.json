@@ -1,0 +1,39 @@
+{
+  "ruleId": "R-TMP-SPACING-001",
+  "version": "1.0.0",
+  "category": "spacing",
+  "component": {
+    "name": "Frame",
+    "scope": "Grid & Spacing"
+  },
+  "title": "레이어 좌표와 크기는 4px grid와 허용된 spacing token을 따라야 한다",
+  "description": "프레임과 하위 레이어의 위치 및 크기는 4px grid 기준을 따르고, 오토레이아웃 간격은 정의된 spacing token을 사용해야 한다.",
+  "status": "candidate",
+  "audit_mode": "auto",
+  "measurability": "static",
+  "condition": [
+    {
+      "type": "grid_alignment",
+      "target": "Frame and Child Layers",
+      "gridUnit": 4,
+      "properties": ["x", "y", "width", "height"]
+    },
+    {
+      "type": "auto_layout_gap",
+      "target": "Auto Layout Frame",
+      "allowed": [0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64]
+    }
+  ],
+  "logic": "AND",
+  "result": {
+    "pass": "좌표, 크기, 오토레이아웃 간격이 spacing 기준을 만족함",
+    "fail": "4px grid 또는 spacing token 기준을 벗어남"
+  },
+  "source": {
+    "doc": "TMP_GUI_Guideline",
+    "version": "1.0",
+    "page": 2,
+    "section": "1.2 Spacing / Grid"
+  },
+  "related_rules": []
+}

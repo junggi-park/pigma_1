@@ -1,0 +1,49 @@
+{
+  "ruleId": "R-TMP-LAYOUT-001",
+  "version": "1.0.0",
+  "category": "layout",
+  "component": {
+    "name": "Frame",
+    "scope": "Structure & Auto Layout"
+  },
+  "title": "프레임은 최소 크기와 구조 기준을 만족하고 자식 요소가 있으면 오토레이아웃을 사용해야 한다",
+  "description": "화면 프레임은 기본 가독성을 위한 최소 크기를 확보하고, 중첩 깊이와 radius 기준을 지키며, 반복/정렬 구조가 필요한 경우 오토레이아웃으로 구성해야 한다.",
+  "status": "candidate",
+  "audit_mode": "auto",
+  "measurability": "static",
+  "condition": [
+    {
+      "type": "frame_min_size",
+      "target": "Frame",
+      "minWidth": 320,
+      "minHeight": 240
+    },
+    {
+      "type": "auto_layout_required",
+      "target": "Frame with Children",
+      "expected": ["HORIZONTAL", "VERTICAL"]
+    },
+    {
+      "type": "max_layer_depth",
+      "target": "Frame",
+      "value": 6
+    },
+    {
+      "type": "allowed_corner_radius",
+      "target": "Child Layers",
+      "allowed": [0, 4, 8, 12, 16, 20, 24, 32]
+    }
+  ],
+  "logic": "AND",
+  "result": {
+    "pass": "프레임 구조, 크기, 오토레이아웃, radius 기준이 적절히 적용됨",
+    "fail": "프레임 구조 기준 위반 또는 오토레이아웃/크기/radius 기준 미충족"
+  },
+  "source": {
+    "doc": "TMP_GUI_Guideline",
+    "version": "1.0",
+    "page": 1,
+    "section": "1.1 Layout / Structure"
+  },
+  "related_rules": []
+}
